@@ -31,7 +31,7 @@ describe('LanguageSettingStore', () => {
   describe('first language', () => {
     it('follows the browser language when it is supported', () => {
       expect(create('zh-TW').uiLanguage()).toBe(UiLanguage.ZH_TW);
-      expect(create('jp').uiLanguage()).toBe(UiLanguage.JP);
+      expect(create('ja').uiLanguage()).toBe(UiLanguage.JA);
       expect(create('en').uiLanguage()).toBe(UiLanguage.EN);
     });
 
@@ -54,9 +54,9 @@ describe('LanguageSettingStore', () => {
     it('applies a language that is set later', () => {
       const store = create('en');
       use.calls.reset();
-      store.set('uiLanguage', UiLanguage.JP);
+      store.set('uiLanguage', UiLanguage.JA);
       TestBed.tick();
-      expect(use).toHaveBeenCalledOnceWith('jp');
+      expect(use).toHaveBeenCalledOnceWith('ja');
     });
   });
 
@@ -75,9 +75,17 @@ describe('LanguageSettingStore', () => {
     it('prefers the saved language over the browser language', () => {
       localStorage.setItem(
         prefixStorageKey('languageSetting'),
+        JSON.stringify({ uiLanguage: 'ja' }),
+      );
+      expect(create('zh-TW', true).uiLanguage()).toBe(UiLanguage.JA);
+    });
+
+    it('reads Japanese saved as "jp" (the old code) as "ja"', () => {
+      localStorage.setItem(
+        prefixStorageKey('languageSetting'),
         JSON.stringify({ uiLanguage: 'jp' }),
       );
-      expect(create('zh-TW', true).uiLanguage()).toBe(UiLanguage.JP);
+      expect(create('en', true).uiLanguage()).toBe(UiLanguage.JA);
     });
   });
 });

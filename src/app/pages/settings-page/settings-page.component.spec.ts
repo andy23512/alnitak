@@ -218,15 +218,15 @@ describe('SettingsPageComponent', () => {
       expect(component.supportedLanguages).toEqual([
         { id: UiLanguage.EN, name: 'English' },
         { id: UiLanguage.ZH_TW, name: '繁體中文' },
-        { id: UiLanguage.JP, name: '日本語' },
+        { id: UiLanguage.JA, name: '日本語' },
       ]);
     });
 
     it('saves the language and switches the translations', () => {
-      component.setLanguage(UiLanguage.JP);
-      expect(languageStore.uiLanguage()).toBe(UiLanguage.JP);
-      expect(use).toHaveBeenCalledWith(UiLanguage.JP);
-      expect(use.calls.mostRecent().args).toEqual([UiLanguage.JP]);
+      component.setLanguage(UiLanguage.JA);
+      expect(languageStore.uiLanguage()).toBe(UiLanguage.JA);
+      expect(use).toHaveBeenCalledWith(UiLanguage.JA);
+      expect(use.calls.mostRecent().args).toEqual([UiLanguage.JA]);
     });
 
     it('shows the current language as selected in the toggle group', async () => {
@@ -249,8 +249,8 @@ describe('SettingsPageComponent', () => {
       const buttons = el().querySelectorAll('mat-button-toggle button');
       (buttons[2] as HTMLButtonElement).click();
       fixture.detectChanges();
-      expect(languageStore.uiLanguage()).toBe(UiLanguage.JP);
-      expect(use).toHaveBeenCalledWith(UiLanguage.JP);
+      expect(languageStore.uiLanguage()).toBe(UiLanguage.JA);
+      expect(use).toHaveBeenCalledWith(UiLanguage.JA);
     });
   });
 });

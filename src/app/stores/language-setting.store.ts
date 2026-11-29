@@ -37,7 +37,12 @@ export const LanguageSettingStore = signalStore(
   withStorageSync({
     key: prefixStorageKey('languageSetting'),
     parse(stateString: string) {
-      return { ...getInitialLanguageSetting(), ...JSON.parse(stateString) };
+      const saved = JSON.parse(stateString);
+      // Japanese used to be saved as "jp".
+      if (saved?.uiLanguage === 'jp') {
+        saved.uiLanguage = UiLanguage.JA;
+      }
+      return { ...getInitialLanguageSetting(), ...saved };
     },
   }),
   withState(() => getInitialLanguageSetting()),

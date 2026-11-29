@@ -94,7 +94,7 @@ describe('DeviceLayoutSettingPanelContentComponent', () => {
   describe('the layout list', () => {
     beforeEach(async () => {
       const translate = TestBed.inject(TranslateService);
-      for (const lang of ['en', 'zh-TW', 'jp']) {
+      for (const lang of ['en', 'zh-TW', 'ja']) {
         translate.setTranslation(lang, {
           'device-layout': {
             'cc1-cc2-default': 'CC1/CC2 default',
@@ -147,10 +147,10 @@ describe('DeviceLayoutSettingPanelContentComponent', () => {
 
     it('translates the names again when the language changes', async () => {
       const translate = TestBed.inject(TranslateService);
-      translate.setTranslation('jp', {
+      translate.setTranslation('ja', {
         'device-layout': { 'm4g-default': 'M4G 既定' },
       });
-      translate.use('jp');
+      translate.use('ja');
       await settle();
       expect(component.translatedDeviceLayouts()[1].name).toBe('M4G 既定');
     });
