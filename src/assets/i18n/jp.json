@@ -285,8 +285,7 @@
   },
   "quick-setting": {
     "cc1-cc2-default-layout": "CC1/CC2/CCU のデフォルトレイアウト",
-    "m4g-default-layout": "M4G のデフォルトレイアウト",
-    "cc1-cc2-right-hand-only-layout": "CC1/CC2/CCU 右手のみレイアウト"
+    "m4g-default-layout": "M4G のデフォルトレイアウト"
   },
   "thumb-3-switch-help-dialog": {
     "title": "親指後列スイッチ",
@@ -393,6 +392,8 @@
     "mouse-left-click": "マウス左クリック",
     "mouse-right-click": "マウス右クリック",
     "mouse-middle-click": "マウス中クリック",
+    "quaternary-keymap-left": "フラグレイヤー（左）",
+    "quaternary-keymap-right": "フラグレイヤー（右）",
     "tertiary-keymap-left": "機能レイヤー（左）",
     "tertiary-keymap-right": "機能レイヤー（右）",
     "secondary-keymap-left": "数字レイヤー（左）",
@@ -417,6 +418,7 @@
     "left-hand-thumb-1-center": "擬似アクション 03 / 左手親指前列 3D クリック",
     "left-hand-index-center": "擬似アクション 04 / 左手人差し指 3D クリック",
     "left-hand-middle-1-center": "擬似アクション 05 / 左手中指 3D クリック",
+    "left-hand-ring-1-center": "擬似アクション 06 / 左手薬指 3D クリック",
     "left-hand-pinky-center": "擬似アクション 07 / 左手小指 3D クリック",
     "left-hand-middle-2-center": "擬似アクション 08 / 左手中指第二 3D クリック",
     "left-hand-ring-2-center": "擬似アクション 09 / 左手薬指第二 3D クリック",
