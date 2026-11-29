@@ -13,8 +13,8 @@ describe('AppDB', () => {
     await new AppDB().delete();
   });
 
-  it('is the database appDB with a keyRecords table keyed by an auto id', () => {
-    expect(db.name).toBe('appDB');
+  it('is the database alnitak-appDB with a keyRecords table keyed by an auto id', () => {
+    expect(db.name).toBe('alnitak-appDB');
     expect(db.keyRecords.schema.primKey.name).toBe('id');
     expect(db.keyRecords.schema.primKey.auto).toBeTrue();
   });

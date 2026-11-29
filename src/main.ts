@@ -19,6 +19,7 @@ import { AppComponent } from './app/app.component';
 import { APP_ROUTES } from './app/app.routes';
 import { GlobalErrorHandler } from './app/error-handler/global-error-handler';
 import { LanguageSettingStore } from './app/stores/language-setting.store';
+import { migrateLegacyDatabase } from './app/db-migration';
 import { migrateLegacyStorageKeys } from './app/utils/store.utils';
 
 export function initializeAppFactory() {
@@ -48,6 +49,11 @@ bootstrapApplication(AppComponent, {
     provideAppInitializer(() => {
       const _languageSettingStore = inject(LanguageSettingStore);
       const _translateService = inject(TranslateService);
+      // Angular waits for this before the first page, so no key record is
+      // written to the new database before the old records are copied in.
+      return migrateLegacyDatabase().catch((error) =>
+        console.error('Moving the old appDB failed', error),
+      );
     }),
     {
       provide: ErrorHandler,
