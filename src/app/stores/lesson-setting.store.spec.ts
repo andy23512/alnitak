@@ -3,9 +3,10 @@ import { patchState } from '@ngrx/signals';
 import { KEYBOARD_LAYOUTS } from '../data/keyboard-layouts';
 import { findKeyboardLayoutsByLanguageCode } from '../utils/language-tree.utils';
 import { LessonSettingStore } from './lesson-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('LessonSettingStore', () => {
-  const KEY = 'lessonSetting';
+  const KEY = prefixStorageKey('lessonSetting');
 
   function create() {
     TestBed.resetTestingModule();

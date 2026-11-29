@@ -24,11 +24,12 @@ import {
   M4G_DEFAULT_DEVICE_LAYOUT,
 } from 'tangent-cc-lib';
 import { withSelectedEntity } from './selected-entity.feature';
+import { prefixStorageKey } from '../utils/store.utils';
 
 export const DeviceLayoutStore = signalStore(
   { providedIn: 'root', protectedState: false },
   withDevtools('deviceLayout'),
-  withStorageSync('deviceLayout'),
+  withStorageSync(prefixStorageKey('deviceLayout')),
   withEntities<DeviceLayout>(),
   withSelectedEntity(),
   withComputed((state) => ({

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { patchState } from '@ngrx/signals';
 import { addEntity, setAllEntities } from '@ngrx/signals/entities';
 import { ChordStore } from './chord.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 const chord = (id: string) => ({ id, input: [1], output: [2] });
 
@@ -25,11 +26,11 @@ describe('ChordStore', () => {
     expect(store.entityMap()['b']).toEqual(chord('b'));
   });
 
-  it('saves chords to local storage under "chord" and restores them', () => {
+  it('saves chords to local storage under "alnitak-chord" and restores them', () => {
     const store = create();
     patchState(store, addEntity(chord('a')));
     TestBed.tick();
-    expect(localStorage.getItem('chord')).toContain('"a"');
+    expect(localStorage.getItem(prefixStorageKey('chord'))).toContain('"a"');
     expect(create().entities()).toEqual([chord('a')]);
   });
 });

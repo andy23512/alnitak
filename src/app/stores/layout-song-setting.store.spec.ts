@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { patchState } from '@ngrx/signals';
 import { LayoutSongSettingStore } from './layout-song-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('LayoutSongSettingStore', () => {
-  const KEY = 'layoutSongSetting';
+  const KEY = prefixStorageKey('layoutSongSetting');
 
   function create() {
     TestBed.resetTestingModule();

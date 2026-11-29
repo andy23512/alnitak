@@ -40,7 +40,8 @@ const initialState: LessonState = {
 };
 
 export const LessonStore = signalStore(
-  { protectedState: false }, withDevtools('lesson'),
+  { protectedState: false },
+  withDevtools('lesson'),
   withState(initialState),
   withMethods((store, keyRecordService = inject(KeyRecordService)) => ({
     setLesson(lesson: Lesson) {

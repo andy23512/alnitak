@@ -9,9 +9,10 @@ import {
   M4G_DEFAULT_DEVICE_LAYOUT,
 } from 'tangent-cc-lib';
 import { DeviceLayoutStore } from './device-layout.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('DeviceLayoutStore', () => {
-  const KEY = 'deviceLayout';
+  const KEY = prefixStorageKey('deviceLayout');
 
   function create() {
     TestBed.resetTestingModule();

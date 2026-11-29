@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { AirModeSettingStore } from './air-mode-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('AirModeSettingStore', () => {
-  const KEY = 'airModeSetting';
+  const KEY = prefixStorageKey('airModeSetting');
   const INITIAL = { enabled: false, characterEntrySpeed: 30, chordSpeed: 30 };
 
   function create() {

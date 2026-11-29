@@ -3,9 +3,10 @@ import {
   HighlightSettingStore,
   INITIAL_HIGHLIGHT_SETTING,
 } from './highlight-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('HighlightSettingStore', () => {
-  const KEY = 'highlightSetting';
+  const KEY = prefixStorageKey('highlightSetting');
 
   function create() {
     TestBed.resetTestingModule();

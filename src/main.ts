@@ -19,11 +19,15 @@ import { AppComponent } from './app/app.component';
 import { APP_ROUTES } from './app/app.routes';
 import { GlobalErrorHandler } from './app/error-handler/global-error-handler';
 import { LanguageSettingStore } from './app/stores/language-setting.store';
+import { migrateLegacyStorageKeys } from './app/utils/store.utils';
 
 export function initializeAppFactory() {
   const _languageSettingStore = inject(LanguageSettingStore);
   return () => {};
 }
+
+// Must run before any store reads localStorage.
+migrateLegacyStorageKeys();
 
 bootstrapApplication(AppComponent, {
   providers: [

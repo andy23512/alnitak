@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { MiscSettingStore } from './misc-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('MiscSettingStore', () => {
-  const KEY = 'miscSetting';
+  const KEY = prefixStorageKey('miscSetting');
   const INITIAL = {
     thumbRotationAngle: 10,
     nonThumbRotationAngle: 0,

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { UiLanguage } from '../models/language-setting.models';
 import { LanguageSettingStore } from './language-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('LanguageSettingStore', () => {
   let use: jasmine.Spy;
@@ -64,14 +65,16 @@ describe('LanguageSettingStore', () => {
       const store = create('en');
       store.set('uiLanguage', UiLanguage.ZH_TW);
       TestBed.tick();
-      expect(JSON.parse(localStorage.getItem('languageSetting')!)).toEqual({
+      expect(
+        JSON.parse(localStorage.getItem(prefixStorageKey('languageSetting'))!),
+      ).toEqual({
         uiLanguage: 'zh-TW',
       });
     });
 
     it('prefers the saved language over the browser language', () => {
       localStorage.setItem(
-        'languageSetting',
+        prefixStorageKey('languageSetting'),
         JSON.stringify({ uiLanguage: 'jp' }),
       );
       expect(create('zh-TW', true).uiLanguage()).toBe(UiLanguage.JP);

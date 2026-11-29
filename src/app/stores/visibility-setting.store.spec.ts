@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { VisibilitySettingStore } from './visibility-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('VisibilitySettingStore', () => {
-  const KEY = 'visibilitySetting';
+  const KEY = prefixStorageKey('visibilitySetting');
   const INITIAL = {
     layout: true,
     layoutTextGuide: true,

@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { KEYBOARD_LAYOUTS } from '../data/keyboard-layouts';
 import { LayoutViewerKeyboardLayoutStore } from './layout-viewer-keyboard-layout.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('LayoutViewerKeyboardLayoutStore', () => {
-  const KEY = 'layoutViewerKeyboardLayout';
+  const KEY = prefixStorageKey('layoutViewerKeyboardLayout');
   const hasDeadKey = (layout: (typeof KEYBOARD_LAYOUTS)[number]) =>
     Object.values(layout.layout).some(
       (key) =>
