@@ -18,16 +18,29 @@ import {
 } from '../models/language-setting.models';
 import { prefixStorageKey } from '../utils/store.utils';
 
+/** Maps browser languages such as "ja-JP" or "zh-Hant-TW" to a supported language. */
+export function detectUiLanguage(browserLang: string | undefined): UiLanguage {
+  const detected = browserLang as UiLanguage | undefined;
+  if (detected && SUPPORTED_LANGUAGES.includes(detected)) {
+    return detected;
+  }
+  const lower = browserLang?.toLowerCase() ?? '';
+  const primary = lower.split(/[-_]/)[0];
+  if (primary === 'ja') {
+    // Browsers also report Japanese as "ja-JP".
+    return UiLanguage.JA;
+  }
+  if (primary === 'zh') {
+    // Simplified Chinese is not offered, so it falls back to English.
+    return /^zh[-_](cn|sg|hans)/.test(lower) ? UiLanguage.EN : UiLanguage.ZH_TW;
+  }
+  return UiLanguage.EN;
+}
+
 function getInitialLanguageSetting(): LanguageSetting {
   const translateService = inject(TranslateService);
-  const detectedLanguage =
-    translateService.getBrowserCultureLang() as UiLanguage;
-  let uiLanguage: UiLanguage = UiLanguage.EN;
-  if (SUPPORTED_LANGUAGES.includes(detectedLanguage)) {
-    uiLanguage = detectedLanguage;
-  }
   return {
-    uiLanguage,
+    uiLanguage: detectUiLanguage(translateService.getBrowserCultureLang()),
   };
 }
 
